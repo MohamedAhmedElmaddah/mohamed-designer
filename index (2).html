@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mohamed — Designer for Hire</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #08080F; color: #E0DEF0; min-height: 100vh; }
+  a { color: inherit; text-decoration: none; }
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 2.5rem; height: 60px;
+    border-bottom: 1px solid #16152A;
+    position: sticky; top: 0;
+    background: rgba(8,8,15,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 99;
+  }
+  .logo { font-size: 18px; font-weight: 900; color: #fff; letter-spacing: -0.5px; }
+  .logo span { color: #7C6DFA; }
+  .nav-cta {
+    background: #7C6DFA; color: #fff; border: none;
+    padding: 8px 20px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #9A8EFF; }
+  .hero {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 7rem 2rem 5rem;
+  }
+  .available-dot {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #0D1F17; border: 1px solid #1A3328;
+    color: #4EC99A; font-size: 12px; font-weight: 600;
+    padding: 5px 14px; border-radius: 100px;
+    margin-bottom: 2rem; letter-spacing: 0.3px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #4EC99A; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  .hero h1 {
+    font-size: clamp(38px, 7vw, 76px); font-weight: 900; line-height: 1.05;
+    letter-spacing: -2.5px; color: #fff; max-width: 800px; margin-bottom: 1.5rem;
+  }
+  .hero h1 .accent { color: #7C6DFA; }
+  .hero p { font-size: 18px; color: #6B6980; max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: #7C6DFA; color: #fff; border: none;
+    padding: 14px 32px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: #9A8EFF; }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-ghost {
+    background: transparent; color: #9896A8; border: 1px solid #2A2840;
+    padding: 14px 32px; border-radius: 10px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: #7C6DFA; color: #A89DFF; }
+  .services { max-width: 960px; margin: 0 auto; padding: 5rem 2rem; }
+  .section-label { font-size: 11px; font-weight: 700; color: #3E3D52; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1rem; }
+  .section-title { font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: #fff; letter-spacing: -1px; margin-bottom: 3rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .service-card {
+    background: #0F0E1A; border: 1px solid #1E1E2E;
+    border-radius: 14px; padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .service-card:hover { border-color: #3A3660; transform: translateY(-3px); }
+  .service-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 1rem; }
+  .service-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: #5E5D72; line-height: 1.6; }
+  .why { background: #0C0B18; border-top: 1px solid #13121C; border-bottom: 1px solid #13121C; padding: 5rem 2rem; }
+  .why-inner { max-width: 960px; margin: 0 auto; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .why-num { font-size: 40px; font-weight: 900; color: #7C6DFA; letter-spacing: -2px; }
+  .why-label { font-size: 14px; color: #6B6980; margin-top: 4px; line-height: 1.5; }
+  .contact { max-width: 640px; margin: 0 auto; padding: 6rem 2rem 7rem; text-align: center; }
+  .contact h2 { font-size: clamp(28px, 5vw, 48px); font-weight: 900; color: #fff; letter-spacing: -1.5px; margin-bottom: 1rem; }
+  .contact p { font-size: 16px; color: #6B6980; margin-bottom: 2.5rem; line-height: 1.6; }
+  .contact-box {
+    background: #0F0E1A; border: 1px solid #2A2840;
+    border-radius: 16px; padding: 2rem;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .contact-box input, .contact-box textarea {
+    background: #08080F; border: 1px solid #1E1E2E;
+    border-radius: 8px; padding: 12px 16px;
+    color: #E0DEF0; font-size: 14px;
+    font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .contact-box input::placeholder, .contact-box textarea::placeholder { color: #3A394E; }
+  .contact-box input:focus, .contact-box textarea:focus { border-color: #7C6DFA; }
+  .contact-box textarea { resize: vertical; min-height: 110px; }
+  .success-msg {
+    display: none; background: #0D1F17; border: 1px solid #1A3328;
+    color: #4EC99A; border-radius: 10px;
+    padding: 16px; font-size: 14px; font-weight: 600; text-align: center;
+  }
+  .error-msg {
+    display: none; background: #1F0D0D; border: 1px solid #3A1A1A;
+    color: #E24B4A; border-radius: 10px;
+    padding: 16px; font-size: 14px; font-weight: 600; text-align: center;
+  }
+  footer {
+    border-top: 1px solid #13121C; padding: 1.75rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #2E2D42; font-size: 13px; flex-wrap: wrap; gap: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">mo<span>.</span>design</div>
+  <button class="nav-cta" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+</nav>
+
+<section class="hero">
+  <div class="available-dot">
+    <span class="dot"></span>
+    Available for work
+  </div>
+  <h1>Need design help?<br><span class="accent">I've got you.</span></h1>
+  <p>I'm a web & graphic designer based in Cairo. If you need something that looks great and works beautifully — let's talk.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.querySelector('.contact').scrollIntoView({behavior:'smooth'})">Let's Work Together</button>
+    <button class="btn-ghost" onclick="document.querySelector('.services').scrollIntoView({behavior:'smooth'})">See What I Do</button>
+  </div>
+</section>
+
+<section class="services">
+  <div class="section-label">What I do</div>
+  <div class="section-title">How I can help you</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:#1A1730;">🌐</div>
+      <h3>Web Design</h3>
+      <p>Clean, modern websites that look great on every device. From landing pages to full sites.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#0D1F17;">🎨</div>
+      <h3>Graphic Design</h3>
+      <p>Logos, posters, social media visuals, and branding that makes your business stand out.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#1A1020;">✦</div>
+      <h3>Brand Identity</h3>
+      <p>A full visual identity — logo, colors, typography — that tells your story at a glance.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#201508;">📱</div>
+      <h3>UI / UX Design</h3>
+      <p>App and interface design that feels intuitive and looks polished. Figma-ready files included.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="why-inner">
+    <div class="section-label">Why me</div>
+    <div class="section-title">Simple, fast, and reliable</div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">0</div>
+        <div class="why-label">Projects delivered — but yours could be the first 👀</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">24h</div>
+        <div class="why-label">Response time — I won't leave you waiting</div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">∞</div>
+        <div class="why-label">Revisions until you're genuinely happy with the result</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="section-label">Get in touch</div>
+  <h2>Ready to start?<br>Drop me a message.</h2>
+  <p>Tell me what you need — I'll get back to you within 24 hours with a plan and a price.</p>
+  <div class="contact-box">
+    <input type="text" id="name" placeholder="Your name" />
+    <input type="email" id="email" placeholder="Your email" />
+    <textarea id="message" placeholder="What do you need help with?"></textarea>
+    <button class="btn-primary" id="send-btn" onclick="sendMessage()">Send Message →</button>
+    <div class="success-msg" id="success">✓ Message sent! I'll get back to you within 24 hours.</div>
+    <div class="error-msg" id="error">Something went wrong. Please try emailing me directly at mohamed.almaddah1234@gmail.com</div>
+  </div>
+</section>
+
+<footer>
+  <div style="font-size:15px; color:#3E3D52; font-weight:800;">mo<span style="color:#7C6DFA;">.</span>design</div>
+  <div>© 2026 · Cairo, Egypt</div>
+  <div>Available for freelance work</div>
+</footer>
+
+<script>
+async function sendMessage() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+  const btn = document.getElementById('send-btn');
+  const success = document.getElementById('success');
+  const error = document.getElementById('error');
+
+  if (!name || !email || !message) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  success.style.display = 'none';
+  error.style.display = 'none';
+
+  try {
+    const res = await fetch('https://formspree.io/f/xvznwwrp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name, email, message })
+    });
+
+    if (res.ok) {
+      success.style.display = 'block';
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('message').value = '';
+      btn.textContent = 'Sent ✓';
+    } else {
+      error.style.display = 'block';
+      btn.textContent = 'Send Message →';
+      btn.disabled = false;
+    }
+  } catch(e) {
+    error.style.display = 'block';
+    btn.textContent = 'Send Message →';
+    btn.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>
